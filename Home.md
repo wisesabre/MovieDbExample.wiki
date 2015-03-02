@@ -13,8 +13,10 @@ Here is the summary of issues raised by follow redditors.
 * MovieDatabaseContext is leaking implementation details. CDMovie shouldn't have to know that it needs to save 3 contexts, move the save logic into the context
 * CDMovie is doing too much. Models should generally be pretty dumb objects just for storing data. Move the network calls and the parseMovieResponse methods somewhere they make sense (And ideally aren't static).
 * multi-nested blocks... screams for an extraction to separate methods, even if only for readability.
+
 ### Unit Testing
 * tests seem a little sparse. what's the coverage?
+
 ### General
 * When you're making calls to fetch data it's usually best to call the completion blocks on the main thread. That way your UI doesn't have to worry about it (and have multiple blocks to move back to the main thread)
 * Using valueForKeyPath is very old school. Use [] where possible. It just looks so much cleaner
